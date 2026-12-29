@@ -1,0 +1,6 @@
+# Lightweight packages for running preprocessing, alignment & reporting locally in VS Code.
+# (Heavy GPU packages like PyTorch will be installed in Google Colab later.)
+numpy>=1.26,<3.0
+opencv-python>=4.9,<5.0
+matplotlib>=3.8,<4.0
+pillow>=10.2,<12.0
