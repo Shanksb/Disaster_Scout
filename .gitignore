@@ -1,0 +1,29 @@
+# Python virtual environment (recreated via requirements.txt, never pushed)
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Large satellite datasets and generated outputs (too big for GitHub)
+data/raw/
+data/processed/
+outputs/
+
+# Saved PyTorch model weights (often hundreds of MB)
+checkpoints/
+*.pt
+*.pth
+
+# Local secrets / environment variables
+.env
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
