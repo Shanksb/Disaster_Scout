@@ -33,19 +33,32 @@ def print_image_stats(name: str, img: np.ndarray) -> None:
     )
 
 
-def match_mean_std(source: np.ndarray, reference: np.ndarray) -> np.ndarray:
+def match_mean_std(
+    source: np.ndarray,
+    reference: np.ndarray,
+    valid_mask: np.ndarray | None = None,
+) -> np.ndarray:
     """Shift and scale each R/G/B channel of `source` to match `reference`'s mean and std.
 
     Formula per channel c:
         normalized = (source_c - mean_src) / std_src * std_ref + mean_ref
+
+    If `valid_mask` is given, only compute stats on valid overlapping pixels
+    (so black padded borders after alignment don't skew the brightness!).
     """
     src = source.astype(np.float32)
     ref = reference.astype(np.float32)
 
     out = np.empty_like(src)
     for c in range(3):
-        src_mean, src_std = src[:, :, c].mean(), src[:, :, c].std() + 1e-6
-        ref_mean, ref_std = ref[:, :, c].mean(), ref[:, :, c].std()
+        if valid_mask is not None:
+            src_vals = src[:, :, c][valid_mask]
+            ref_vals = ref[:, :, c][valid_mask]
+        else:
+            src_vals = src[:, :, c]
+            ref_vals = ref[:, :, c]
+        src_mean, src_std = src_vals.mean(), src_vals.std() + 1e-6
+        ref_mean, ref_std = ref_vals.mean(), ref_vals.std()
         out[:, :, c] = (src[:, :, c] - src_mean) / src_std * ref_std + ref_mean
 
     return np.clip(out, 0, 255).astype(np.uint8)
