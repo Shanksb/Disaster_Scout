@@ -13,6 +13,7 @@ __pycache__/
 # Large satellite datasets and generated outputs (too big for GitHub)
 data/raw/
 data/processed/
+data/dataset/
 outputs/
 
 # Saved PyTorch model weights (often hundreds of MB)

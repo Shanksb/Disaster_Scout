@@ -1,0 +1,5 @@
+# Extra packages needed on Google Colab (PyTorch + CUDA are already preinstalled there).
+segmentation-models-pytorch>=0.3.3
+numpy>=1.26,<3.0
+opencv-python-headless>=4.9,<5.0
+matplotlib>=3.8,<4.0
